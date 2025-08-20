@@ -1,0 +1,86 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">📒 Contact Manager</h2>
+
+  <!-- Add Contact Form -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Add New Contact</h5>
+      <form class="row g-3">
+        <div class="col-md-5">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Full Name"
+            required
+            id="name"
+            [(ngModel)]="newContact.name"
+            name="name"
+          />
+        </div>
+        <div class="col-md-5">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Email Address"
+            required
+            [(ngModel)]="newContact.email"
+            name="email"
+            id="email"
+          />
+        </div>
+        <div class="col-md-2 d-grid">
+          <button
+            *ngIf="newContact.id === 0"
+            type="submit"
+            class="btn btn-primary btn-block"
+            (click)="OnAdd()"
+          >
+            Add
+          </button>
+          <button
+            *ngIf="newContact.id !== 0"
+            type="submit"
+            class="btn btn-success btn-block"
+            (click)="onUpdate()"
+          >
+            ✅ Update
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">All Contacts</h5>
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th style="width: 120px">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of getAllContacts">
+            <td>{{ c.id }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td>
+              <div class="d-inline-flex gap-2">
+                <button class="btn btn-sm btn-warning" (click)="OnEdit(c)">
+                  Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="onDelete(c.id)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
